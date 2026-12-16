@@ -4,7 +4,13 @@ import fileUpload from "express-fileupload";
 
 const app = express();
 
-app.use(fileUpload());
+app.use(fileUpload({
+  limits: {
+    fileSize: 5 * 1024 * 1024 // Maximum 5 MB per file
+  },
+  abortOnLimit: true,
+  responseOnLimit: "File size exceeds the 5 MB limit"
+}));
 
 app.use(express.json({ limit: '10mb' }));
 
