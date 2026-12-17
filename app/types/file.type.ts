@@ -1,6 +1,6 @@
 import type { BaseDocument } from "./model.type.js";
 
-interface File extends BaseDocument {
+interface IFile extends BaseDocument {
         mimeType: string;
         url: string;
         uploadId: string;
@@ -11,4 +11,4 @@ interface File extends BaseDocument {
 };
 
 
-export type { File }
+export type { IFile }

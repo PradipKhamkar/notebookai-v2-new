@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
-import type { File } from "../types/file.type.js";
+import type { IFile } from "../types/file.type.js";
 
-const fileSchema = new mongoose.Schema<File>({
+const fileSchema = new mongoose.Schema<IFile>({
         mimeType: {
                 type: String,
                 required: [true, "Mime Type is required"]
@@ -37,6 +37,6 @@ const fileSchema = new mongoose.Schema<File>({
         timestamps: true
 });
 
-const FileModel = mongoose.model<File>('files', fileSchema);
+const FileModel = mongoose.model<IFile>('files', fileSchema);
 
 export default FileModel

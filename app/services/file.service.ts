@@ -3,6 +3,7 @@ import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
 import env from "../config/env.js";
 import FileModel from "../models/file.model.js";
 import purchaseHelper from "../helper/purchase.helper.js";
+import type { IFile } from "../types/file.type.js";
 
 // Configure Cloudinary
 cloudinary.config({
@@ -63,9 +64,39 @@ const addFile = async (userId: string, fileData: UploadedFile) => {
                         file: file
                 };
         } catch (error) {
+                console.log('error::', error)
                 throw error
         }
 };
 
+const getUploadSignKey = async (userId: string) => {
+        try {
+                // check user plan
+                await purchaseHelper.checkUsesAndUpdate(userId);
+                const timestamp = Math.round(Date.now() / 1000);
+                const params = { timestamp, folder: "notebook-ai" };
+                const signature = cloudinary.utils.api_sign_request(params, env.CLOUDINARY.API_SECRET as string);
 
-export default { upload, remove, addFile }
+                return {
+                        ...params,
+                        signature: signature,
+                        apiKey: env.CLOUDINARY.API_KEY,
+                        cloudName: env.CLOUDINARY.CLOUD_NAME,
+                }
+        } catch (error) {
+                console.log('error in sign::', error)
+                throw error
+        }
+};
+
+const addFileInfo = async (userId: string, fileData: Partial<IFile>) => {
+        try {
+                const newFile = await FileModel.create({ ...fileData, createdBy: userId });
+                return {
+                        _id: newFile._id
+                }
+        } catch (error) {
+                throw error
+        }
+}
+export default { upload, remove, addFile, getUploadSignKey, addFileInfo }

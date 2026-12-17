@@ -23,4 +23,22 @@ const addFile = async (req: Request, res: Response) => {
         }
 };
 
-export default { upload, addFile }
+const getUploadSignKey = async (req: Request, res: Response) => {
+        try {
+                const results = await fileService.getUploadSignKey(req.userId!!);
+                apiResponse.success(res, results, "sign key got sucessfully!")
+        } catch (error: any) {
+                apiResponse.error(res, error?.message || "Something went wrong")
+        }
+};
+
+const addFileInfo = async (req: Request, res: Response) => {
+        try {
+                const results = await fileService.addFileInfo(req.userId!!, req.body);
+                apiResponse.success(res, results, "file created sucessfuly!")
+        } catch (error: any) {
+                apiResponse.error(res, error?.message || "Something went wrong")
+        }
+};
+
+export default { upload, addFile, getUploadSignKey, addFileInfo }
