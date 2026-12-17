@@ -2,7 +2,7 @@ export const upgradeErrorMsg = 'upgrade'
 
 const freePlan = {
         messages: {
-                allowed: 3,
+                allowed: 5,
                 currentUsage: 0,
         },
         content: {
